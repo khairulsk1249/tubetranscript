@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10142b">
+  <title>TubeTranscript — Free YouTube Transcript Generator & Downloader</title>
+  <meta name="description" content="Generate, copy and download YouTube video transcripts with timestamps. Export subtitles as TXT, SRT, VTT or JSON in seconds.">
+  <meta name="keywords" content="YouTube transcript generator, YouTube transcript downloader, video to text, download subtitles, SRT downloader, transcript extractor">
+  <link rel="canonical" href="https://tubetranscript.com/">
+  <meta property="og:title" content="TubeTranscript — YouTube Transcript Generator">
+  <meta property="og:description" content="Turn YouTube videos into text. Generate, copy and download transcripts.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TubeTranscript">
+  <meta property="og:url" content="https://tubetranscript.com/">
+  <meta property="og:site_name" content="TubeTranscript">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TubeTranscript — Free YouTube Transcript Generator">
+  <meta name="twitter:description" content="Generate, copy and download YouTube transcripts with timestamps.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TubeTranscript",
+    "url": "https://tubetranscript.com/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Generate, copy and download available YouTube video transcripts with timestamps in TXT, SRT, VTT and JSON formats.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236c63ff'/%3E%3Cpath d='M38 25v50l40-25z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#0b1020;--panel:#131a31;--panel2:#19223d;--text:#f5f7ff;--muted:#aab4d0;--line:#2b3657;--accent:#7c74ff;--accent2:#36c9b4;--danger:#ff7889}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29275a 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:#b9b4ff;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+    header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:800;font-size:21px;letter-spacing:-.6px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b80ff,#5148d9);display:grid;place-items:center;box-shadow:0 8px 24px #625bff55}.logo svg{width:19px}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}
+    .hero{text-align:center;padding:76px 0 38px}.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #827aff55;background:#7770ff17;color:#c8c4ff;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}h1{font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-2.5px;margin:20px auto 16px;max-width:850px}h1 span{background:linear-gradient(90deg,#aaa3ff,#54ddc8);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);max-width:650px;margin:0 auto;font-size:17px}
+    .tool{max-width:850px;margin:32px auto 0;background:linear-gradient(145deg,#1a2340,#12182d);border:1px solid #ffffff1c;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0006;text-align:left}.label{display:block;font-size:13px;font-weight:700;color:#d9def0;margin-bottom:9px}.urlrow{display:flex;gap:10px}.urlinput{flex:1;min-width:0;background:#0c1225;border:1px solid var(--line);border-radius:12px;padding:16px;color:white;font-size:15px;outline:none}.urlinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c74ff22}.btn{border:0;border-radius:12px;padding:0 22px;min-height:52px;font-weight:800;color:white;cursor:pointer;background:linear-gradient(135deg,#8178ff,#5d54e8);box-shadow:0 8px 22px #645cff40;transition:.2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:wait;transform:none}.options{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}.options label{font-size:13px;color:var(--muted)}select{background:#0c1225;color:#e9edff;border:1px solid var(--line);border-radius:9px;padding:8px 28px 8px 10px}.hint{font-size:12px;color:#8995b5;margin-top:12px}.status{margin-top:14px;font-size:14px;min-height:22px;color:var(--muted)}.status.error{color:var(--danger)}.status.success{color:var(--accent2)}
+    .results{display:none;max-width:950px;margin:26px auto 0;text-align:left}.resulthead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.resulthead h2{font-size:19px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{border:1px solid var(--line);background:#1a2340;color:#e9edff;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}.smallbtn:hover{border-color:#8b83ff}.video-title{font-weight:700;margin:0 0 5px}.meta{font-size:12px;color:var(--muted);margin-bottom:14px}.transcript{background:#0c1225;border:1px solid var(--line);border-radius:14px;max-height:460px;overflow:auto;padding:8px}.line{display:flex;gap:14px;padding:10px 12px;border-bottom:1px solid #ffffff0b}.line:last-child{border:0}.time{font-variant-numeric:tabular-nums;color:#9e98ff;font-size:12px;min-width:58px;padding-top:3px}.line p{margin:0;color:#e3e8f8;font-size:14px}.empty{color:var(--muted);padding:18px;text-align:center}
+    .features{padding:75px 0}.sectiontitle{text-align:center;font-size:30px;letter-spacing:-.8px;margin:0 0 10px}.sectiondesc{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:620px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#141c34;border:1px solid #ffffff12;border-radius:16px;padding:22px}.ico{width:42px;height:42px;border-radius:12px;background:#7c74ff22;color:#aaa4ff;display:grid;place-items:center;font-size:20px}.feature h3{margin:14px 0 5px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px}
+    .how{padding:10px 0 70px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{border:1px solid #ffffff14;background:#11182d;border-radius:15px;padding:20px}.num{color:#a39cff;font-weight:900;font-size:13px}.step h3{font-size:16px;margin:7px 0}.step p{font-size:13px;color:var(--muted);margin:0}
+    .faq{padding:0 0 75px;max-width:800px}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{color:var(--muted);font-size:14px;margin-bottom:0}
+    footer{border-top:1px solid #ffffff12;padding:28px 0;color:#8995b5;font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:700px){.navlinks{display:none}.hero{padding:55px 0 25px}.tool{padding:15px;border-radius:17px}.urlrow{flex-direction:column}.btn{width:100%}.grid,.steps{grid-template-columns:1fr}.features{padding:55px 0}.line{gap:8px}.time{min-width:50px}.sub{font-size:15px}h1{letter-spacing:-1.5px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="white"><path d="M8 4v16l13-8z"/></svg></span>TubeTranscript</a>
+  <nav class="navlinks"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+</div></header>
+<main>
+<section class="hero wrap">
+  <div class="pill"><span class="dot"></span> FAST • SIMPLE • FREE TO TRY</div>
+  <h1>YouTube videos into text.<br><span>In just a few clicks.</span></h1>
+  <p class="sub">Generate, copy and download video transcripts with timestamps. Turn spoken content into searchable text in seconds.</p>
+  <div class="tool">
+    <label class="label" for="videoUrl">Paste a YouTube video link</label>
+    <div class="urlrow">
+      <input id="videoUrl" class="urlinput" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
+      <button id="generateBtn" class="btn">Generate transcript →</button>
+    </div>
+    <div class="options">
+      <label for="language">Transcript language</label>
+      <select id="language"><option value="">Auto / available language</option><option value="en">English</option><option value="bn">Bengali</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="ur">Urdu</option></select>
+      <label><input id="showTimes" type="checkbox" checked> Show timestamps</label>
+    </div>
+    <div class="hint">Works with supported public YouTube videos that have available captions. Some videos may not have a transcript.</div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </div>
+  <section id="results" class="results" aria-label="Transcript results">
+    <div class="resulthead"><h2>Your transcript</h2><div class="actions">
+      <button class="smallbtn" id="copyBtn">Copy text</button>
+      <button class="smallbtn" data-format="txt">TXT</button><button class="smallbtn" data-format="srt">SRT</button><button class="smallbtn" data-format="vtt">VTT</button><button class="smallbtn" data-format="json">JSON</button>
+    </div></div>
+    <p id="videoTitle" class="video-title"></p><div id="videoMeta" class="meta"></div>
+    <div id="transcript" class="transcript"></div>
+  </section>
+</section>
+<section id="features" class="features wrap">
+  <h2 class="sectiontitle">Everything you need for transcripts</h2><p class="sectiondesc">A simple toolkit to turn video captions into useful, portable text.</p>
+  <div class="grid">
+    <article class="feature"><div class="ico">🌍</div><h3>Multiple languages</h3><p>Request available captions in English, Bengali, Hindi and other supported languages.</p></article>
+    <article class="feature"><div class="ico">⏱️</div><h3>Accurate timestamps</h3><p>Keep each caption segment connected to its place in the video.</p></article>
+    <article class="feature"><div class="ico">📋</div><h3>One-click copy</h3><p>Copy the transcript text and use it in your notes or documents.</p></article>
+    <article class="feature"><div class="ico">⬇️</div><h3>Four export formats</h3><p>Download TXT, SRT, VTT or JSON for your preferred workflow.</p></article>
+    <article class="feature"><div class="ico">📱</div><h3>Works on mobile</h3><p>A responsive layout designed for phones, tablets and desktop screens.</p></article>
+    <article class="feature"><div class="ico">⚡</div><h3>Simple workflow</h3><p>Paste a link, generate the transcript, then copy or download it.</p></article>
+  </div>
+</section>
+<section id="how" class="how wrap">
+  <h2 class="sectiontitle">How it works</h2><p class="sectiondesc">Get a transcript in three simple steps.</p>
+  <div class="steps"><article class="step"><span class="num">STEP 01</span><h3>Paste your video URL</h3><p>Copy a public YouTube video link and paste it into the box above.</p></article><article class="step"><span class="num">STEP 02</span><h3>Generate transcript</h3><p>Choose a language if needed and let the transcript service retrieve available captions.</p></article><article class="step"><span class="num">STEP 03</span><h3>Copy or download</h3><p>Copy the text or export subtitle files in TXT, SRT, VTT or JSON format.</p></article></div>
+</section>
+<section id="faq" class="faq wrap">
+  <h2 class="sectiontitle">Frequently asked questions</h2>
+  <details><summary>Is TubeTranscript free?</summary><p>The website can be tried with the transcript service's anonymous usage allowance. The upstream service may apply request limits or paid credits.</p></details>
+  <details><summary>Can I get Bengali transcripts?</summary><p>Yes, when Bengali captions are available for the video. Choose Bengali from the language menu to request them.</p></details>
+  <details><summary>Why is no transcript available?</summary><p>The video may not have captions, may be private or restricted, or the transcript provider may be temporarily unable to retrieve it.</p></details>
+  <details><summary>Which formats can I download?</summary><p>TubeTranscript supports plain text (TXT), SubRip (SRT), WebVTT (VTT) and JSON exports.</p></details>
+  <details><summary>Does this download the video?</summary><p>No. TubeTranscript extracts available caption text; it does not download YouTube video or audio files.</p></details>
+</section>
+</main>
+<footer><div class="wrap foot">
+  <span>© <span id="year"></span> TubeTranscript. All rights reserved.</span>
+  <span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></span>
+  <span>Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</span>
+</div></footer>
+<script>
+const $ = id => document.getElementById(id);
+let current = null;
+$("year").textContent = new Date().getFullYear();
+
+function videoId(input){
+  try{
+    const u = new URL(input.trim());
+    if(!["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtu.be","youtube-nocookie.com","www.youtube-nocookie.com"].includes(u.hostname)) return null;
+    let id = u.hostname.includes("youtu.be") ? u.pathname.split("/")[1] : (u.searchParams.get("v") || u.pathname.match(/\/(?:shorts|embed|live)\/([^/?]+)/)?.[1]);
+    return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+  }catch{return /^[a-zA-Z0-9_-]{11}$/.test(input.trim()) ? input.trim() : null;}
+}
+function stamp(seconds, srt=false){
+  const ms = Math.max(0,Math.floor((Number(seconds)||0)*1000));
+  const h=String(Math.floor(ms/3600000)).padStart(2,"0"), m=String(Math.floor(ms/60000)%60).padStart(2,"0"), s=String(Math.floor(ms/1000)%60).padStart(2,"0"), milli=String(ms%1000).padStart(3,"0");
+  return `${h}:${m}:${s}${srt?",":"."}${milli}`;
+}
+function normalize(data){
+  const arr=Array.isArray(data.transcript)?data.transcript:(Array.isArray(data.captions)?data.captions:[]);
+  return arr.map(x=>({text:String(x.text||x.caption||"").trim(),start:Number(x.start??x.offset??0),duration:Number(x.duration??((x.end??0)-(x.start??0))??0)})).filter(x=>x.text);
+}
+function plain(){return current.lines.map(x=>x.text).join("\n");}
+function exportText(format){
+  if(!current)return "";
+  if(format==="json")return JSON.stringify({title:current.title,language:current.language,transcript:current.lines},null,2);
+  if(format==="srt")return current.lines.map((x,i)=>`${i+1}\n${stamp(x.start,true)} --> ${stamp(x.start+x.duration,true)}\n${x.text}`).join("\n\n");
+  if(format==="vtt")return "WEBVTT\n\n"+current.lines.map(x=>`${stamp(x.start)} --> ${stamp(x.start+x.duration)}\n${x.text}`).join("\n\n");
+  return current.lines.map(x=>($("showTimes").checked?`[${stamp(x.start)}] `:"")+x.text).join("\n");
+}
+function download(format){
+  const blob=new Blob([exportText(format)],{type:format==="json"?"application/json":"text/plain;charset=utf-8"});
+  const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=`tubetranscript-${current?.videoId||"transcript"}.${format}`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+async function generate(){
+  const raw=$("videoUrl").value.trim(), id=videoId(raw);
+  $("results").style.display="none";
+  if(!raw){setStatus("Please paste a YouTube video URL first.","error");return}
+  if(!id){setStatus("That doesn't look like a valid YouTube video link or 11-character video ID.","error");return}
+  $("generateBtn").disabled=true;$("generateBtn").textContent="Generating…";setStatus("Fetching available captions. This may take a few seconds.");
+  try{
+    const params=new URLSearchParams({video_url:id});
+    if($("language").value)params.set("lang",$("language").value);
+    const res=await fetch(`/.netlify/functions/transcript?${params.toString()}`);
+    const contentType = res.headers.get("content-type") || "";
+    const rawResponse = await res.text();
+    if (!contentType.includes("application/json")) {
+      throw new Error("Netlify Function was not found or is not deployed. Check that netlify/functions/transcript.js exists in your GitHub repository and that Netlify detected the functions folder. Open /.netlify/functions/health to test the backend.");
+    }
+    let data;
+    try { data = JSON.parse(rawResponse); }
+    catch { throw new Error("The transcript server returned an invalid response. Please check the Netlify Function logs."); }
+    if(!res.ok)throw new Error(data.message||data.error?.message||"Transcript request failed.");
+    const lines=normalize(data);
+    if(!lines.length)throw new Error("No captions were returned for this video. Try another language or video.");
+    current={videoId:id,title:data.title||"YouTube transcript",language:data.language||"unknown",lines};
+    $("videoTitle").textContent=current.title;$("videoMeta").textContent=`Language: ${current.language.toUpperCase()} · ${lines.length} caption segments`;
+    renderLines();$("results").style.display="block";setStatus("Transcript generated successfully.","success");
+    $("results").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){setStatus(e.message||"Something went wrong. Please try again.","error")}
+  finally{$("generateBtn").disabled=false;$("generateBtn").textContent="Generate transcript →"}
+}
+function renderLines(){
+  const box=$("transcript");box.innerHTML="";
+  current.lines.forEach(line=>{
+    const row=document.createElement("div");row.className="line";
+    if($("showTimes").checked){const time=document.createElement("span");time.className="time";time.textContent=stamp(line.start).slice(0,8);row.appendChild(time)}
+    const p=document.createElement("p");p.textContent=line.text;row.appendChild(p);box.appendChild(row);
+  });
+}
+function setStatus(msg,type=""){const el=$("status");el.textContent=msg;el.className="status "+type}
+$("generateBtn").addEventListener("click",generate);
+$("videoUrl").addEventListener("keydown",e=>{if(e.key==="Enter")generate()});
+$("copyBtn").addEventListener("click",async()=>{if(!current)return;try{await navigator.clipboard.writeText(plain());setStatus("Transcript copied to clipboard.","success")}catch{setStatus("Clipboard access failed. Please select and copy the transcript manually.","error")}});
+document.querySelectorAll("[data-format]").forEach(b=>b.addEventListener("click",()=>download(b.dataset.format)));
+$("showTimes").addEventListener("change",()=>{if(current)renderLines()});
+</script>
+</body>
+</html>
